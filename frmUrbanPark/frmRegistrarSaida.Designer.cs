@@ -35,9 +35,6 @@
             lblSubtitulo = new Label();
             lblUrbanPark = new Label();
             lblTitulo = new Label();
-            grpBuscarVeiculo = new GroupBox();
-            picBuscarPlaca = new PictureBox();
-            btnBuscarPlaca = new Button();
             mskPlacaVeiculo = new MaskedTextBox();
             lblPlacaVeiculo = new Label();
             grpDadosVeiculo = new GroupBox();
@@ -67,8 +64,6 @@
             picCancelar = new PictureBox();
             pnlCabecalho.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
-            grpBuscarVeiculo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picBuscarPlaca).BeginInit();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
             grpCalculo.SuspendLayout();
@@ -125,7 +120,7 @@
             lblUrbanPark.AutoSize = true;
             lblUrbanPark.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblUrbanPark.ForeColor = Color.White;
-            lblUrbanPark.Location = new Point(209, 16);
+            lblUrbanPark.Location = new Point(222, 16);
             lblUrbanPark.Name = "lblUrbanPark";
             lblUrbanPark.Size = new Size(123, 30);
             lblUrbanPark.TabIndex = 2;
@@ -142,47 +137,9 @@
             lblTitulo.TabIndex = 1;
             lblTitulo.Text = "Registrar Saída";
             // 
-            // grpBuscarVeiculo
-            // 
-            grpBuscarVeiculo.Controls.Add(picBuscarPlaca);
-            grpBuscarVeiculo.Controls.Add(btnBuscarPlaca);
-            grpBuscarVeiculo.Controls.Add(mskPlacaVeiculo);
-            grpBuscarVeiculo.Controls.Add(lblPlacaVeiculo);
-            grpBuscarVeiculo.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            grpBuscarVeiculo.ForeColor = Color.Navy;
-            grpBuscarVeiculo.Location = new Point(10, 70);
-            grpBuscarVeiculo.Margin = new Padding(3, 2, 3, 2);
-            grpBuscarVeiculo.Name = "grpBuscarVeiculo";
-            grpBuscarVeiculo.Padding = new Padding(3, 2, 3, 2);
-            grpBuscarVeiculo.Size = new Size(852, 94);
-            grpBuscarVeiculo.TabIndex = 1;
-            grpBuscarVeiculo.TabStop = false;
-            grpBuscarVeiculo.Text = "Buscar Veículo";
-            grpBuscarVeiculo.Enter += grpBuscarVeiculo_Enter;
-            // 
-            // picBuscarPlaca
-            // 
-            picBuscarPlaca.Image = (Image)resources.GetObject("picBuscarPlaca.Image");
-            picBuscarPlaca.Location = new Point(377, 42);
-            picBuscarPlaca.Name = "picBuscarPlaca";
-            picBuscarPlaca.Size = new Size(37, 38);
-            picBuscarPlaca.TabIndex = 7;
-            picBuscarPlaca.TabStop = false;
-            // 
-            // btnBuscarPlaca
-            // 
-            btnBuscarPlaca.Font = new Font("Arial Narrow", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnBuscarPlaca.ForeColor = Color.Black;
-            btnBuscarPlaca.Location = new Point(348, 42);
-            btnBuscarPlaca.Name = "btnBuscarPlaca";
-            btnBuscarPlaca.Size = new Size(269, 38);
-            btnBuscarPlaca.TabIndex = 6;
-            btnBuscarPlaca.Text = "Buscar por Placa";
-            btnBuscarPlaca.UseVisualStyleBackColor = true;
-            // 
             // mskPlacaVeiculo
             // 
-            mskPlacaVeiculo.Location = new Point(136, 42);
+            mskPlacaVeiculo.Location = new Point(122, 156);
             mskPlacaVeiculo.Margin = new Padding(3, 2, 3, 2);
             mskPlacaVeiculo.Name = "mskPlacaVeiculo";
             mskPlacaVeiculo.Size = new Size(199, 29);
@@ -193,7 +150,7 @@
             lblPlacaVeiculo.AutoSize = true;
             lblPlacaVeiculo.Font = new Font("Segoe UI Semibold", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPlacaVeiculo.ForeColor = Color.Black;
-            lblPlacaVeiculo.Location = new Point(23, 51);
+            lblPlacaVeiculo.Location = new Point(6, 166);
             lblPlacaVeiculo.Name = "lblPlacaVeiculo";
             lblPlacaVeiculo.Size = new Size(92, 13);
             lblPlacaVeiculo.TabIndex = 1;
@@ -202,6 +159,8 @@
             // grpDadosVeiculo
             // 
             grpDadosVeiculo.Controls.Add(txtVaga);
+            grpDadosVeiculo.Controls.Add(lblPlacaVeiculo);
+            grpDadosVeiculo.Controls.Add(mskPlacaVeiculo);
             grpDadosVeiculo.Controls.Add(txtCorModelo);
             grpDadosVeiculo.Controls.Add(lblVaga);
             grpDadosVeiculo.Controls.Add(lblCorModelo);
@@ -209,11 +168,11 @@
             grpDadosVeiculo.Controls.Add(lblCliente);
             grpDadosVeiculo.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grpDadosVeiculo.ForeColor = Color.Navy;
-            grpDadosVeiculo.Location = new Point(11, 176);
+            grpDadosVeiculo.Location = new Point(11, 70);
             grpDadosVeiculo.Margin = new Padding(3, 2, 3, 2);
             grpDadosVeiculo.Name = "grpDadosVeiculo";
             grpDadosVeiculo.Padding = new Padding(3, 2, 3, 2);
-            grpDadosVeiculo.Size = new Size(365, 215);
+            grpDadosVeiculo.Size = new Size(365, 248);
             grpDadosVeiculo.TabIndex = 3;
             grpDadosVeiculo.TabStop = false;
             grpDadosVeiculo.Text = "Dados do Veículo";
@@ -287,7 +246,7 @@
             grpMovimentacao.Controls.Add(lblVagaSelecionada);
             grpMovimentacao.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grpMovimentacao.ForeColor = Color.Navy;
-            grpMovimentacao.Location = new Point(382, 176);
+            grpMovimentacao.Location = new Point(382, 75);
             grpMovimentacao.Margin = new Padding(3, 2, 3, 2);
             grpMovimentacao.Name = "grpMovimentacao";
             grpMovimentacao.Padding = new Padding(3, 2, 3, 2);
@@ -364,10 +323,10 @@
             btnRegistrarEntrada.BackColor = Color.White;
             btnRegistrarEntrada.Font = new Font("Bahnschrift SemiBold SemiConden", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRegistrarEntrada.ForeColor = Color.Black;
-            btnRegistrarEntrada.Location = new Point(466, 421);
+            btnRegistrarEntrada.Location = new Point(466, 395);
             btnRegistrarEntrada.Margin = new Padding(3, 2, 3, 2);
             btnRegistrarEntrada.Name = "btnRegistrarEntrada";
-            btnRegistrarEntrada.Size = new Size(206, 37);
+            btnRegistrarEntrada.Size = new Size(206, 63);
             btnRegistrarEntrada.TabIndex = 5;
             btnRegistrarEntrada.Text = "Registrar Entrada";
             btnRegistrarEntrada.UseVisualStyleBackColor = false;
@@ -376,10 +335,10 @@
             // 
             btnCancelar.FlatStyle = FlatStyle.System;
             btnCancelar.Font = new Font("Bahnschrift SemiBold SemiConden", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnCancelar.Location = new Point(688, 421);
+            btnCancelar.Location = new Point(688, 395);
             btnCancelar.Margin = new Padding(3, 2, 3, 2);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(170, 37);
+            btnCancelar.Size = new Size(170, 63);
             btnCancelar.TabIndex = 9;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -394,11 +353,11 @@
             grpCalculo.Controls.Add(lblTempoPermanencia);
             grpCalculo.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grpCalculo.ForeColor = Color.Navy;
-            grpCalculo.Location = new Point(387, 266);
+            grpCalculo.Location = new Point(382, 165);
             grpCalculo.Margin = new Padding(3, 2, 3, 2);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Padding = new Padding(3, 2, 3, 2);
-            grpCalculo.Size = new Size(476, 125);
+            grpCalculo.Size = new Size(476, 153);
             grpCalculo.TabIndex = 10;
             grpCalculo.TabStop = false;
             grpCalculo.Text = "Cálculo do Estacionamento";
@@ -464,7 +423,7 @@
             // 
             picRegistrarEntrada.BackColor = Color.Transparent;
             picRegistrarEntrada.Image = (Image)resources.GetObject("picRegistrarEntrada.Image");
-            picRegistrarEntrada.Location = new Point(475, 421);
+            picRegistrarEntrada.Location = new Point(475, 405);
             picRegistrarEntrada.Name = "picRegistrarEntrada";
             picRegistrarEntrada.Size = new Size(35, 37);
             picRegistrarEntrada.TabIndex = 11;
@@ -473,7 +432,7 @@
             // picCancelar
             // 
             picCancelar.Image = (Image)resources.GetObject("picCancelar.Image");
-            picCancelar.Location = new Point(698, 422);
+            picCancelar.Location = new Point(698, 406);
             picCancelar.Name = "picCancelar";
             picCancelar.Size = new Size(39, 36);
             picCancelar.TabIndex = 12;
@@ -491,17 +450,14 @@
             Controls.Add(btnRegistrarEntrada);
             Controls.Add(grpMovimentacao);
             Controls.Add(grpDadosVeiculo);
-            Controls.Add(grpBuscarVeiculo);
             Controls.Add(pnlCabecalho);
             Margin = new Padding(3, 2, 3, 2);
             Name = "frmRegistrarSaida";
             Text = "Registrar Saída";
+            Load += frmRegistrarSaida_Load;
             pnlCabecalho.ResumeLayout(false);
             pnlCabecalho.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
-            grpBuscarVeiculo.ResumeLayout(false);
-            grpBuscarVeiculo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picBuscarPlaca).EndInit();
             grpDadosVeiculo.ResumeLayout(false);
             grpDadosVeiculo.PerformLayout();
             grpMovimentacao.ResumeLayout(false);
@@ -517,7 +473,6 @@
 
         private Panel pnlCabecalho;
         private Label lblTitulo;
-        private GroupBox grpBuscarVeiculo;
         private Label lblPlacaVeiculo;
         private MaskedTextBox mskPlacaVeiculo;
         private GroupBox grpDadosVeiculo;
@@ -548,8 +503,6 @@
         private TextBox txtValorApagar;
         private PictureBox picRegistrarEntrada;
         private PictureBox picCancelar;
-        private Button btnBuscarPlaca;
-        private PictureBox picBuscarPlaca;
         private Label label1;
     }
 }

@@ -12,11 +12,23 @@ namespace frmUrbanPark
 {
     public partial class frmRegistrarSaida : Form
     {
+        private string _numVaga;
+        private int _idVaga;
+
+
+
         public frmRegistrarSaida()
         {
             InitializeComponent();
         }
 
+        public frmRegistrarSaida(string numVaga, int idVaga): this()
+        {
+            _numVaga = numVaga;
+            _idVaga = idVaga;
+        }
+        
+         
         private void lblValorAPagar_Click(object sender, EventArgs e)
         {
 
@@ -33,6 +45,11 @@ namespace frmUrbanPark
         }
 
         private void picBuscarPlaca_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void frmRegistrarSaida_Load(object sender, EventArgs e)
         {
 
         }
