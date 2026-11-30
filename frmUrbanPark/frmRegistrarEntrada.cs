@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using backUrbanPark.Model;
 using backUrbanPark.Model.DTO;
 using backUrbanPark.Repository;
 
@@ -16,6 +17,8 @@ namespace frmUrbanPark
     {
         private string _numVaga;
         private int _idVaga;
+
+        private DadosEntradaVeiculo? dadosVeiculo = null;
 
         public frmRegistrarEntrada()
         {
@@ -33,17 +36,26 @@ namespace frmUrbanPark
         {
             txtVagaSelecionada.Text = _numVaga;
             txtVagaSelecionada.Enabled = false;
+
+            dtInfoDtEntrada.Value = DateTime.Now.Date;
+
+            dtInFoHrEntrada.Value = DateTime.Today
+                .AddHours(DateTime.Now.Hour)
+                .AddMinutes(DateTime.Now.Minute);
+
+            dtInFoHrEntrada.Enabled = false;
+            dtInfoDtEntrada .Enabled = false;
         }
 
         private void btnBuscarPorPlaca_Click(object sender, EventArgs e)
         {
-            DadosEntradaVeiculo dadosVeiculo = new DadosEntradaVeiculo();
+             dadosVeiculo = new DadosEntradaVeiculo();
 
             dadosVeiculo = EntradaRepository.BuscarDadosPorPlaca(mskPlacaVeiculo.Text);
 
             if (dadosVeiculo == null)
             {
-                MessageBox.Show("Veiculo não encontrado", "Atenção", 
+                MessageBox.Show("Veiculo não encontrado", "Atenção",
                  MessageBoxButtons.OK,
                  MessageBoxIcon.Exclamation
                  );
@@ -57,6 +69,53 @@ namespace frmUrbanPark
             btnRegistrarEntrada.Enabled = true;
             txtNomeCliente.Text = dadosVeiculo.NomeCliente;
             txtCorModelo.Text = $"{dadosVeiculo.Cor}/{dadosVeiculo.Modelo}";
+        }
+
+        private void btnRegistrarEntrada_Click(object sender, EventArgs e)
+        {
+            /* Criando um objeto de movimentação
+             * Data/Hora - OK
+             * id_vaga - OK
+             * id_veiculo - OK
+             * id_funcionario - OK
+           */
+
+
+            if(dadosVeiculo == null)
+            {
+                MessageBox.Show("Não foi possível encontrar o veículo");
+                return;
+            }
+
+            DateTime dataHoraEntrada = dtInfoDtEntrada.Value.Date
+                .AddHours(dtInFoHrEntrada.Value.Hour)
+                .AddMinutes(dtInFoHrEntrada.Value.Minute)
+                .AddSeconds(dtInFoHrEntrada.Value.Second);
+
+        
+
+            int idVeiculo = dadosVeiculo.IdVeiculo;
+            int idVaga = this._idVaga;
+            int idFuncionario = 3;
+
+            Movimentacao novaMovimentacao = new Movimentacao(
+                idVeiculo,
+                idVaga,
+                idFuncionario,
+                dataHoraEntrada
+                );
+
+            if(MovimentacaoRepository.RegistrarEntrada( novaMovimentacao))
+            {
+                MessageBox.Show("Movimentação registrada com sucesso",
+                    "Sucesso",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                    );
+
+                this.DialogResult = DialogResult.OK;
+
+            }
         }
     }
 }

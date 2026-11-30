@@ -30,20 +30,21 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRegistrarSaida));
             pnlCabecalho = new Panel();
+            label1 = new Label();
             picLogo = new PictureBox();
             lblSubtitulo = new Label();
             lblUrbanPark = new Label();
             lblTitulo = new Label();
             grpBuscarVeiculo = new GroupBox();
+            picBuscarPlaca = new PictureBox();
+            btnBuscarPlaca = new Button();
             mskPlacaVeiculo = new MaskedTextBox();
             lblPlacaVeiculo = new Label();
             grpDadosVeiculo = new GroupBox();
             txtVaga = new TextBox();
             txtCorModelo = new TextBox();
             lblVaga = new Label();
-            txtPlaca = new TextBox();
             lblCorModelo = new Label();
-            lblPlaca = new Label();
             txtNomeCliente = new TextBox();
             lblCliente = new Label();
             grpMovimentacao = new GroupBox();
@@ -64,22 +65,21 @@
             lblTempoPermanencia = new Label();
             picRegistrarEntrada = new PictureBox();
             picCancelar = new PictureBox();
-            btnBuscarPlaca = new Button();
-            picBuscarPlaca = new PictureBox();
             pnlCabecalho.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             grpBuscarVeiculo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picBuscarPlaca).BeginInit();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
             grpCalculo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picRegistrarEntrada).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picCancelar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picBuscarPlaca).BeginInit();
             SuspendLayout();
             // 
             // pnlCabecalho
             // 
             pnlCabecalho.BackColor = Color.FromArgb(30, 65, 130);
+            pnlCabecalho.Controls.Add(label1);
             pnlCabecalho.Controls.Add(picLogo);
             pnlCabecalho.Controls.Add(lblSubtitulo);
             pnlCabecalho.Controls.Add(lblUrbanPark);
@@ -90,6 +90,14 @@
             pnlCabecalho.Name = "pnlCabecalho";
             pnlCabecalho.Size = new Size(876, 68);
             pnlCabecalho.TabIndex = 0;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(149, 31);
+            label1.Name = "label1";
+            label1.Size = new Size(0, 15);
+            label1.TabIndex = 6;
             // 
             // picLogo
             // 
@@ -152,6 +160,26 @@
             grpBuscarVeiculo.Text = "Buscar Veículo";
             grpBuscarVeiculo.Enter += grpBuscarVeiculo_Enter;
             // 
+            // picBuscarPlaca
+            // 
+            picBuscarPlaca.Image = (Image)resources.GetObject("picBuscarPlaca.Image");
+            picBuscarPlaca.Location = new Point(377, 42);
+            picBuscarPlaca.Name = "picBuscarPlaca";
+            picBuscarPlaca.Size = new Size(37, 38);
+            picBuscarPlaca.TabIndex = 7;
+            picBuscarPlaca.TabStop = false;
+            // 
+            // btnBuscarPlaca
+            // 
+            btnBuscarPlaca.Font = new Font("Arial Narrow", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnBuscarPlaca.ForeColor = Color.Black;
+            btnBuscarPlaca.Location = new Point(348, 42);
+            btnBuscarPlaca.Name = "btnBuscarPlaca";
+            btnBuscarPlaca.Size = new Size(269, 38);
+            btnBuscarPlaca.TabIndex = 6;
+            btnBuscarPlaca.Text = "Buscar por Placa";
+            btnBuscarPlaca.UseVisualStyleBackColor = true;
+            // 
             // mskPlacaVeiculo
             // 
             mskPlacaVeiculo.Location = new Point(136, 42);
@@ -159,7 +187,6 @@
             mskPlacaVeiculo.Name = "mskPlacaVeiculo";
             mskPlacaVeiculo.Size = new Size(199, 29);
             mskPlacaVeiculo.TabIndex = 2;
-            mskPlacaVeiculo.Text = "ABC-1234";
             // 
             // lblPlacaVeiculo
             // 
@@ -177,9 +204,7 @@
             grpDadosVeiculo.Controls.Add(txtVaga);
             grpDadosVeiculo.Controls.Add(txtCorModelo);
             grpDadosVeiculo.Controls.Add(lblVaga);
-            grpDadosVeiculo.Controls.Add(txtPlaca);
             grpDadosVeiculo.Controls.Add(lblCorModelo);
-            grpDadosVeiculo.Controls.Add(lblPlaca);
             grpDadosVeiculo.Controls.Add(txtNomeCliente);
             grpDadosVeiculo.Controls.Add(lblCliente);
             grpDadosVeiculo.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -195,7 +220,7 @@
             // 
             // txtVaga
             // 
-            txtVaga.Location = new Point(98, 120);
+            txtVaga.Location = new Point(98, 106);
             txtVaga.Margin = new Padding(3, 2, 3, 2);
             txtVaga.Name = "txtVaga";
             txtVaga.Size = new Size(257, 29);
@@ -203,7 +228,7 @@
             // 
             // txtCorModelo
             // 
-            txtCorModelo.Location = new Point(98, 85);
+            txtCorModelo.Location = new Point(98, 62);
             txtCorModelo.Margin = new Padding(3, 2, 3, 2);
             txtCorModelo.Name = "txtCorModelo";
             txtCorModelo.Size = new Size(257, 29);
@@ -215,41 +240,22 @@
             lblVaga.AutoSize = true;
             lblVaga.Font = new Font("Arial Narrow", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblVaga.ForeColor = Color.Black;
-            lblVaga.Location = new Point(32, 130);
+            lblVaga.Location = new Point(32, 115);
             lblVaga.Name = "lblVaga";
             lblVaga.Size = new Size(32, 15);
             lblVaga.TabIndex = 0;
             lblVaga.Text = "Vaga:";
-            // 
-            // txtPlaca
-            // 
-            txtPlaca.Location = new Point(98, 51);
-            txtPlaca.Margin = new Padding(3, 2, 3, 2);
-            txtPlaca.Name = "txtPlaca";
-            txtPlaca.Size = new Size(257, 29);
-            txtPlaca.TabIndex = 4;
             // 
             // lblCorModelo
             // 
             lblCorModelo.AutoSize = true;
             lblCorModelo.Font = new Font("Arial Narrow", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCorModelo.ForeColor = Color.Black;
-            lblCorModelo.Location = new Point(17, 94);
+            lblCorModelo.Location = new Point(22, 71);
             lblCorModelo.Name = "lblCorModelo";
             lblCorModelo.Size = new Size(70, 15);
             lblCorModelo.TabIndex = 3;
             lblCorModelo.Text = "Cor / Modelo:";
-            // 
-            // lblPlaca
-            // 
-            lblPlaca.AutoSize = true;
-            lblPlaca.Font = new Font("Arial Narrow", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPlaca.ForeColor = Color.Black;
-            lblPlaca.Location = new Point(32, 61);
-            lblPlaca.Name = "lblPlaca";
-            lblPlaca.Size = new Size(34, 15);
-            lblPlaca.TabIndex = 2;
-            lblPlaca.Text = "Placa:";
             // 
             // txtNomeCliente
             // 
@@ -259,7 +265,6 @@
             txtNomeCliente.Name = "txtNomeCliente";
             txtNomeCliente.Size = new Size(257, 24);
             txtNomeCliente.TabIndex = 1;
-            txtNomeCliente.Text = "João Silva";
             // 
             // lblCliente
             // 
@@ -474,26 +479,6 @@
             picCancelar.TabIndex = 12;
             picCancelar.TabStop = false;
             // 
-            // btnBuscarPlaca
-            // 
-            btnBuscarPlaca.Font = new Font("Arial Narrow", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnBuscarPlaca.ForeColor = Color.Black;
-            btnBuscarPlaca.Location = new Point(348, 42);
-            btnBuscarPlaca.Name = "btnBuscarPlaca";
-            btnBuscarPlaca.Size = new Size(269, 38);
-            btnBuscarPlaca.TabIndex = 6;
-            btnBuscarPlaca.Text = "Buscar por Placa";
-            btnBuscarPlaca.UseVisualStyleBackColor = true;
-            // 
-            // picBuscarPlaca
-            // 
-            picBuscarPlaca.Image = (Image)resources.GetObject("picBuscarPlaca.Image");
-            picBuscarPlaca.Location = new Point(377, 42);
-            picBuscarPlaca.Name = "picBuscarPlaca";
-            picBuscarPlaca.Size = new Size(37, 38);
-            picBuscarPlaca.TabIndex = 7;
-            picBuscarPlaca.TabStop = false;
-            // 
             // frmRegistrarSaida
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -516,6 +501,7 @@
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             grpBuscarVeiculo.ResumeLayout(false);
             grpBuscarVeiculo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picBuscarPlaca).EndInit();
             grpDadosVeiculo.ResumeLayout(false);
             grpDadosVeiculo.PerformLayout();
             grpMovimentacao.ResumeLayout(false);
@@ -524,7 +510,6 @@
             grpCalculo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picRegistrarEntrada).EndInit();
             ((System.ComponentModel.ISupportInitialize)picCancelar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picBuscarPlaca).EndInit();
             ResumeLayout(false);
         }
 
@@ -537,9 +522,7 @@
         private MaskedTextBox mskPlacaVeiculo;
         private GroupBox grpDadosVeiculo;
         private TextBox txtCorModelo;
-        private TextBox txtPlaca;
         private Label lblCorModelo;
-        private Label lblPlaca;
         private TextBox txtNomeCliente;
         private Label lblCliente;
         private GroupBox grpMovimentacao;
@@ -567,5 +550,6 @@
         private PictureBox picCancelar;
         private Button btnBuscarPlaca;
         private PictureBox picBuscarPlaca;
+        private Label label1;
     }
 }
