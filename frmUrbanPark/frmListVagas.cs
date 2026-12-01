@@ -73,7 +73,11 @@ namespace frmUrbanPark
             }
             else
             {
-                frmRegistrarSaida frmSaida = new frmRegistrarSaida();
+                frmRegistrarSaida frmSaida = new frmRegistrarSaida(
+                    cardSelecionado.NumeroVaga,
+                    cardSelecionado.IdVaga
+                    );
+
 
                 frmSaida.ShowDialog();
             }
