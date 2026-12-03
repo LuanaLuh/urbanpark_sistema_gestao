@@ -45,6 +45,7 @@
             txtNomeCliente = new TextBox();
             lblCliente = new Label();
             grpMovimentacao = new GroupBox();
+            btnAtualizarDtHora = new Button();
             dtInfoHrSaida = new DateTimePicker();
             dtInfoDtSaida = new DateTimePicker();
             txtDtHrEntrada = new TextBox();
@@ -54,7 +55,6 @@
             btnRegistrarSaida = new Button();
             btnCancelar = new Button();
             grpCalculo = new GroupBox();
-            lblValorAPagar = new Label();
             txtValorApagar = new TextBox();
             txtTarifaVigente = new TextBox();
             txtTempoPermanencia = new TextBox();
@@ -237,6 +237,7 @@
             // 
             // grpMovimentacao
             // 
+            grpMovimentacao.Controls.Add(btnAtualizarDtHora);
             grpMovimentacao.Controls.Add(dtInfoHrSaida);
             grpMovimentacao.Controls.Add(dtInfoDtSaida);
             grpMovimentacao.Controls.Add(txtDtHrEntrada);
@@ -249,16 +250,28 @@
             grpMovimentacao.Margin = new Padding(3, 2, 3, 2);
             grpMovimentacao.Name = "grpMovimentacao";
             grpMovimentacao.Padding = new Padding(3, 2, 3, 2);
-            grpMovimentacao.Size = new Size(481, 86);
+            grpMovimentacao.Size = new Size(531, 86);
             grpMovimentacao.TabIndex = 4;
             grpMovimentacao.TabStop = false;
             grpMovimentacao.Text = "Movimentação";
+            // 
+            // btnAtualizarDtHora
+            // 
+            btnAtualizarDtHora.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAtualizarDtHora.ForeColor = Color.Black;
+            btnAtualizarDtHora.Location = new Point(434, 53);
+            btnAtualizarDtHora.Name = "btnAtualizarDtHora";
+            btnAtualizarDtHora.Size = new Size(75, 23);
+            btnAtualizarDtHora.TabIndex = 13;
+            btnAtualizarDtHora.Text = "Atualizar";
+            btnAtualizarDtHora.UseVisualStyleBackColor = true;
+            btnAtualizarDtHora.Click += btnAtualizarDtHora_Click;
             // 
             // dtInfoHrSaida
             // 
             dtInfoHrSaida.CalendarFont = new Font("Arial Narrow", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dtInfoHrSaida.Format = DateTimePickerFormat.Time;
-            dtInfoHrSaida.Location = new Point(326, 52);
+            dtInfoHrSaida.Location = new Point(303, 53);
             dtInfoHrSaida.Margin = new Padding(3, 2, 3, 2);
             dtInfoHrSaida.Name = "dtInfoHrSaida";
             dtInfoHrSaida.Size = new Size(125, 29);
@@ -269,7 +282,7 @@
             // 
             dtInfoDtSaida.CalendarFont = new Font("Arial", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dtInfoDtSaida.Format = DateTimePickerFormat.Short;
-            dtInfoDtSaida.Location = new Point(93, 51);
+            dtInfoDtSaida.Location = new Point(83, 52);
             dtInfoDtSaida.Margin = new Padding(3, 2, 3, 2);
             dtInfoDtSaida.Name = "dtInfoDtSaida";
             dtInfoDtSaida.Size = new Size(134, 29);
@@ -289,7 +302,7 @@
             lblHoraSaida.AutoSize = true;
             lblHoraSaida.Font = new Font("Arial Narrow", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblHoraSaida.ForeColor = Color.Black;
-            lblHoraSaida.Location = new Point(237, 61);
+            lblHoraSaida.Location = new Point(223, 61);
             lblHoraSaida.Name = "lblHoraSaida";
             lblHoraSaida.Size = new Size(74, 15);
             lblHoraSaida.TabIndex = 4;
@@ -329,6 +342,7 @@
             btnRegistrarSaida.TabIndex = 5;
             btnRegistrarSaida.Text = "Registrar Saída";
             btnRegistrarSaida.UseVisualStyleBackColor = false;
+            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // btnCancelar
             // 
@@ -344,7 +358,6 @@
             // 
             // grpCalculo
             // 
-            grpCalculo.Controls.Add(lblValorAPagar);
             grpCalculo.Controls.Add(txtValorApagar);
             grpCalculo.Controls.Add(txtTarifaVigente);
             grpCalculo.Controls.Add(txtTempoPermanencia);
@@ -356,28 +369,19 @@
             grpCalculo.Margin = new Padding(3, 2, 3, 2);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Padding = new Padding(3, 2, 3, 2);
-            grpCalculo.Size = new Size(476, 153);
+            grpCalculo.Size = new Size(531, 153);
             grpCalculo.TabIndex = 10;
             grpCalculo.TabStop = false;
             grpCalculo.Text = "Cálculo do Estacionamento";
             // 
-            // lblValorAPagar
-            // 
-            lblValorAPagar.AutoSize = true;
-            lblValorAPagar.ForeColor = Color.Black;
-            lblValorAPagar.Location = new Point(23, 96);
-            lblValorAPagar.Name = "lblValorAPagar";
-            lblValorAPagar.Size = new Size(360, 21);
-            lblValorAPagar.TabIndex = 11;
-            lblValorAPagar.Text = "Valor a Pagar:                          R$ 26,50                     ";
-            // 
             // txtValorApagar
             // 
-            txtValorApagar.Location = new Point(13, 93);
+            txtValorApagar.Location = new Point(13, 104);
             txtValorApagar.Margin = new Padding(3, 2, 3, 2);
             txtValorApagar.Name = "txtValorApagar";
             txtValorApagar.Size = new Size(458, 29);
             txtValorApagar.TabIndex = 5;
+            txtValorApagar.Text = "Valor a pagar:                R$ 0,00";
             // 
             // txtTarifaVigente
             // 
@@ -440,7 +444,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(873, 484);
+            ClientSize = new Size(925, 484);
             Controls.Add(picCancelar);
             Controls.Add(picRegistrarEntrada);
             Controls.Add(grpCalculo);
@@ -497,10 +501,10 @@
         private TextBox txtVaga;
         private TextBox txtTarifaVigente;
         private TextBox txtTempoPermanencia;
-        private Label lblValorAPagar;
         private TextBox txtValorApagar;
         private PictureBox picRegistrarEntrada;
         private PictureBox picCancelar;
         private Label label1;
+        private Button btnAtualizarDtHora;
     }
 }
